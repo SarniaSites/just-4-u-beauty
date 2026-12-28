@@ -2,24 +2,22 @@
 
 Draft website for the beauty salon inside The Tanning Zone, La Motte Street, St Helier, Jersey.
 
-Pages: Home, Nails, Lashes and brows, Skin and body, Hair, Prices (tick treatments and send the list on WhatsApp), Visit (map and form), plus a thanks page and a 404.
+Pages: Home, Nails, Lashes and brows, Skin and body, Hair, Prices (tap treatments and send the list on WhatsApp), Visit (map and form), plus a thanks page and a 404.
 
 ## Brand
 
 | Name | Hex | Sampled from | Used for |
 |---|---|---|---|
-| action | #b5333d | Frame of the Facebook banner | Book, call, send and links |
-| claret | #860f16 | Where the two big petals overlap in the logo | Full-width bands, prices, button hover |
-| wine | #3a060b | Dark centre of the logo (#470407), a touch deeper | Photo shade, closing band, footer |
-| pink | #e95582 | Lower petal in the logo | Outline wing and small petals on dark |
-| ink | #231f20 | The script lettering in the logo | Text |
-| rose, blush | #f5dfe0, #fcf3f3 | Pale pink in the banner (#e6b9bc), lightened | Second backgrounds |
+| action | #d7263d | Red petals in the logo (#ef3e44), deepened so white text reads | Book, send, selected |
+| pink | #ffc9d5 | Pink petal in the logo (#e95582), lightened | Page tops, booking list, closing block |
+| blush | #fff0f3 | The same pink, lighter still | Quiet cards and bands |
+| ink | #2a0d17 | Dark overlap in the wing (#470407), nearly black | Text, footer, dark cards |
 
-Fonts: Unna for headings (fine hairlines, like the script in the logo) and Work Sans for text (close to the banner tagline). Both self-hosted, licences in `assets/fonts/`.
+Fonts: Funnel Display for headings and Funnel Sans for text. Both self-hosted, licences in `assets/fonts/`.
 
-The shape: the logo is a wing made of four overlapping petals. It is used for the four photo petals on the home page, the scalloped edges, the photo corners, the before and after pairs, list markers, tick boxes, link and button hovers, the slider handle, the phone menu opening, the page change, the big outline wing, the 404 page and the icon.
+The logo's wing is used large and cropped at the end of every page, on the thanks and 404 pages, and as the icon. The logo was redrawn as an SVG from the profile picture and banner: same letters, layout and colours.
 
-The logo was redrawn as an SVG from the profile picture and banner: same letters, layout and colours.
+Booking tool (Home and Prices): people tap treatments, choose a day and time, and it writes the WhatsApp message with their list.
 
 ## Editing
 
@@ -36,13 +34,12 @@ All from Unsplash (listed in `images/stock/credits.json`). None is presented as 
 
 | File | Where |
 |---|---|
-| manicure | Nails header (mirrored) |
-| lash-extensions | Lashes and brows header |
-| facial | Skin and body header and home petal (mirrored) |
-| long-hair | Hair header and home petal |
-| massage-oil | Home massage band, Prices |
-| back-massage, towel-and-tulips | Skin and body |
-| nail-table | Prices header and home price list |
+| lash-extensions | Lashes and brows, main photo |
+| skin-oil | Home tile, Skin and body |
+| back-massage | Skin and body, main photo |
+| towel-and-salts | Skin and body, Prices |
+| long-hair | Home tile, Hair |
+| curling-hair | Hair |
 
 Everything in `images/work/` is from the salon's own Facebook page.
 
@@ -57,7 +54,7 @@ Everything in `images/work/` is from the salon's own Facebook page.
 - **Opening times** are not in the pack. The site says by appointment.
 - **Fresha.** The booking link in the posts is cut short, so Fresha is mentioned without a link. Add the full link.
 - **General explanations** we wrote: what BIAB, soft gel, LVL, Medi Heel and microdermabrasion involve, patch tests, skin being pink after a facial, telling us about pregnancy or medication, and that the salon confirms prices first.
-- **Client photos.** Check clients are happy for the eye, lip and hand photos to be used, and that the coral toes picture is the salon's own.
+- **Client photos.** Check clients are happy for the eye, hand and hair photos to be used, and that the coral toes picture is the salon's own.
 - **Lips and skin.** Botox is not mentioned anywhere, on purpose. It is prescription only and UK advertising rules don't allow it to be promoted to the public. Check the filler wording against current Jersey rules.
 - **Reviews** are real, shortened, with first name and initial. "Asaka" is posted under a business name.
 

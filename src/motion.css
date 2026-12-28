@@ -46,20 +46,6 @@
 .settle { animation: settle 1.8s var(--ease) both; }
 @keyframes settle { from { transform: scale(1.07); } }
 
-/* 4. EDGES. Cut the bottom of a photo or band to the brand's shape, so the motif joins sections.
-   Draw images/brand/edge.svg: ONE repeat of the shape (a slate, a wave, a roof pitch, a brick step), solid where the NEXT section's
-   colour shows, with preserveAspectRatio="none". Then, inside any position:relative band: <span class="cut" style="--next:#fff"></span>
-   (--next is the colour of the section it runs into). Add .cut-top to put it along the top of a band. */
-.cut { position: absolute; inset: auto 0 -1px; height: var(--cut-h, 36px); background: var(--next, #fff); -webkit-mask: url('../../images/brand/edge.svg') 50% 100% / var(--cut-w, 160px) 100% repeat-x; mask: url('../../images/brand/edge.svg') 50% 100% / var(--cut-w, 160px) 100% repeat-x; pointer-events: none; }
-.cut-top { inset: -1px 0 auto; transform: scaleY(-1); }
-
-/* 5. RAILS. Swipe on a phone, drag or arrows on a computer: <div class="rail" data-rail="jobs"> */
-.rail { display: grid; grid-auto-flow: column; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { scroll-snap-align: start; }
-.rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-.rail.is-dragging * { pointer-events: none; }
-
 /* 6. HEADER. Clear over the hero, solid after it, hides going down, back going up. Set the colours per site. */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 60; transition: background-color .3s var(--ease), color .3s var(--ease), transform .4s var(--ease); }
 .site-header.is-hidden { transform: translateY(-100%); }

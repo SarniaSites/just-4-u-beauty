@@ -1,19 +1,4 @@
 {
- "manicure": {
-  "id": "1659391542239-9648f307c0b1",
-  "page": "https://unsplash.com/photos/IYa5Dnj9qWE",
-  "alt": "Nail polish being painted on",
-  "stock": true,
-  "licence": "Unsplash",
-  "note": "mirrored"
- },
- "massage-oil": {
-  "id": "1515377905703-c4788e51af15",
-  "page": "https://unsplash.com/photos/0MoF-Fe0w0A",
-  "alt": "Massage oil poured into a hand",
-  "stock": true,
-  "licence": "Unsplash"
- },
  "long-hair": {
   "id": "1522337360788-8b13dee7a37e",
   "page": "https://unsplash.com/ (photo id 1522337360788-8b13dee7a37e)",
@@ -28,14 +13,6 @@
   "stock": true,
   "licence": "Unsplash"
  },
- "facial": {
-  "id": "1570172619644-dfd03ed5d881",
-  "page": "https://unsplash.com/ (photo id 1570172619644-dfd03ed5d881)",
-  "alt": "Face mask brushed on during a facial",
-  "stock": true,
-  "licence": "Unsplash",
-  "note": "mirrored"
- },
  "back-massage": {
   "id": "1544161515-4ab6ce6db874",
   "page": "https://unsplash.com/ (photo id 1544161515-4ab6ce6db874)",
@@ -43,24 +20,24 @@
   "stock": true,
   "licence": "Unsplash"
  },
- "blow-dry": {
-  "id": "1580618672591-eb180b1a973f",
-  "page": "https://unsplash.com/ (photo id 1580618672591-eb180b1a973f)",
-  "alt": "Hair being blow dried with a round brush",
+ "skin-oil": {
+  "id": "1573461160327-b450ce3d8e7f",
+  "page": "https://unsplash.com/ (photo id 1573461160327-b450ce3d8e7f)",
+  "alt": "Skin oil dropped on to a shoulder",
   "stock": true,
   "licence": "Unsplash"
  },
- "nail-table": {
-  "id": "1599206676335-193c82b13c9e",
-  "page": "https://unsplash.com/ (photo id 1599206676335-193c82b13c9e)",
-  "alt": "Nails being filed at a marble table",
+ "curling-hair": {
+  "id": "1560869713-7d0a29430803",
+  "page": "https://unsplash.com/ (photo id 1560869713-7d0a29430803)",
+  "alt": "Long hair being curled",
   "stock": true,
   "licence": "Unsplash"
  },
- "towel-and-tulips": {
-  "id": "1540555700478-4be289fbecef",
-  "page": "https://unsplash.com/ (photo id 1540555700478-4be289fbecef)",
-  "alt": "Rolled towel, candle and pink tulips",
+ "towel-and-salts": {
+  "id": "1590439471364-192aa70c0b53",
+  "page": "https://unsplash.com/ (photo id 1590439471364-192aa70c0b53)",
+  "alt": "Towel, bath salts and a brush from above",
   "stock": true,
   "licence": "Unsplash"
  }

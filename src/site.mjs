@@ -2,7 +2,7 @@
 // This is wiring only. The look, the sections and the words are yours to design for this business.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ic, outline } from './icons.mjs';
+import { ic } from './icons.mjs';
 import * as P from './pages.mjs';
 
 export const S = {
@@ -12,8 +12,8 @@ export const S = {
   address: { streetAddress: 'The Tanning Zone, 14 La Motte Street', addressLocality: 'St Helier', addressRegion: 'Jersey', addressCountry: 'JE' },
   hours: null,     // not in the pack. Add [{ days: ['Monday', ...], opens: '09:00', closes: '17:00' }] once the salon confirms them
   formEmail: process.env.FORM_EMAIL || 'hello@sarnia.site',   // DRAFT ONLY: goes to the studio. Change to the salon's address at go-live
-  transition: 'petal',
-  fonts: ['assets/fonts/unna.woff2', 'assets/fonts/work-sans.woff2'],
+  transition: 'fade',
+  fonts: ['assets/fonts/funnel-display.woff2', 'assets/fonts/funnel-sans.woff2'],
 };
 const V = Date.now().toString(36);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -42,13 +42,13 @@ function size(f) {
 // title: under 60 characters. desc: 120 to 160. nav: label in the menu (leave out to keep it off). hero: photo to preload.
 // Put each page's body in its own file under src/pages/ once it grows.
 export const pages = [
-  { slug: '', nav: '', title: 'Nails, lashes, facials and hair in St Helier | Just 4 U Beauty', desc: 'Beauty salon and nail bar inside The Tanning Zone on La Motte Street, St Helier. BIAB nails, LVL lash lifts, facials, massage and hair. Call 01534 639305.', hero: 'work/coral-stripe-leopard-print-nails', body: P.home },
-  { slug: 'nails', nav: 'Nails', title: 'BIAB and gel nails in St Helier, Jersey | Just 4 U Beauty', desc: 'BIAB overlays £40 and extensions £60, soft gel, gel toes and Medi Heel pedicures on La Motte Street, St Helier. See real sets and book on 01534 639305.', hero: 'stock/manicure', service: 'BIAB and gel nails', body: P.nails },
+  { slug: '', nav: '', title: 'Nails, lashes, facials and hair in St Helier | Just 4 U Beauty', desc: 'Beauty salon and nail bar inside The Tanning Zone on La Motte Street, St Helier. BIAB nails, LVL lash lifts, facials, massage and hair. Call 01534 639305.', hero: 'work/purple-nails-gold-stars', body: P.home },
+  { slug: 'nails', nav: 'Nails', title: 'BIAB and gel nails in St Helier, Jersey | Just 4 U Beauty', desc: 'BIAB overlays £40 and extensions £60, soft gel, gel toes and Medi Heel pedicures on La Motte Street, St Helier. See real sets and book on 01534 639305.', hero: 'work/coral-stripe-leopard-print-nails', service: 'BIAB and gel nails', body: P.nails },
   { slug: 'lashes-and-brows', nav: 'Lashes and brows', title: 'LVL lash lift and brows in St Helier | Just 4 U Beauty', desc: 'LVL lash lift with a brow shape and tint for £40, plus natural lash extensions, at Just 4 U Beauty on La Motte Street, St Helier. Call 01534 639305.', hero: 'stock/lash-extensions', service: 'Lash lifts, lash extensions and brows', body: P.lashes },
-  { slug: 'skin-and-body', nav: 'Skin and body', title: 'Facials, waxing and massage in St Helier | Just 4 U Beauty', desc: 'Skinbreeze facials with a head massage for £50, waxing, massage, tanning and skin consultations at Just 4 U Beauty, La Motte Street, St Helier, Jersey.', hero: 'stock/facial', service: 'Facials, waxing, massage and tanning', body: P.skin },
-  { slug: 'hair', nav: 'Hair', title: 'Hair salon on La Motte Street, St Helier | Just 4 U Beauty', desc: 'Cut and blow dry £30, colour with a free consultation, and hair up for an occasion, in the hair room at Just 4 U Beauty, La Motte Street, St Helier.', hero: 'stock/long-hair', service: 'Hair cutting, colouring and styling', body: P.hair },
-  { slug: 'prices', nav: 'Prices', title: 'Treatments and prices | Just 4 U Beauty, St Helier', desc: 'Prices for BIAB nails, gel toes, pedicures, lash lifts, facials and hair at Just 4 U Beauty in St Helier. Tick what you would like and send us the list.', hero: 'stock/nail-table', body: P.prices },
-  { slug: 'visit', nav: 'Visit', title: 'Find us and book | Just 4 U Beauty, La Motte Street, Jersey', desc: 'Just 4 U Beauty is inside The Tanning Zone on La Motte Street, St Helier, Jersey. Map, phone, WhatsApp, email and a short form to ask for an appointment.', hero: 'work/hair-salon-mirrors', body: P.visit },
+  { slug: 'skin-and-body', nav: 'Skin and body', title: 'Facials, waxing and massage in St Helier | Just 4 U Beauty', desc: 'Skinbreeze facials with a head massage for £50, waxing, massage, tanning and skin consultations at Just 4 U Beauty, La Motte Street, St Helier, Jersey.', hero: 'stock/back-massage', service: 'Facials, waxing, massage and tanning', body: P.skin },
+  { slug: 'hair', nav: 'Hair', title: 'Hair salon on La Motte Street, St Helier | Just 4 U Beauty', desc: 'Cut and blow dry £30, colour with a free consultation, and hair up for an occasion, in the hair room at Just 4 U Beauty, La Motte Street, St Helier.', hero: 'work/hair-salon-mirrors', service: 'Hair cutting, colouring and styling', body: P.hair },
+  { slug: 'prices', nav: 'Prices', title: 'Treatments and prices | Just 4 U Beauty, St Helier', desc: 'Prices for BIAB nails, gel toes, pedicures, lash lifts, facials and hair at Just 4 U Beauty in St Helier. Tick what you would like and send us the list.', hero: 'work/coral-stripe-leopard-print-nails', body: P.prices },
+  { slug: 'visit', nav: 'Visit', title: 'Find us and book | Just 4 U Beauty, La Motte Street, Jersey', desc: 'Just 4 U Beauty is inside The Tanning Zone on La Motte Street, St Helier, Jersey. Map, phone, WhatsApp, email and a short form to ask for an appointment.', hero: 'work/hair-salon-chair', body: P.visit },
 ];
 
 // ---- header, footer, head ----------------------------------------------------------------------
@@ -60,22 +60,22 @@ const here = (p, q) => (p === q ? ' aria-current="page"' : '');
 // Design these two for the business. Keep: data-header, data-menu, data-menu-open, the phone link, aria-current, and the credit.
 export const waLink = `https://wa.me/${S.wa}`;
 const header = (c) => `<header class="site-header" data-header><div class="wrap bar">
-<a class="brand" href="${c.to('')}" aria-label="${esc(S.name)}, home"><img class="l-white" src="${c.r}images/brand/logo-white.svg" width="1380" height="234" alt=""><img class="l-dark" src="${c.r}images/brand/logo.svg" width="1380" height="234" alt=""></a>
+<a class="brand" href="${c.to('')}" aria-label="${esc(S.name)}, home"><img src="${c.r}images/brand/logo.svg" width="1380" height="234" alt=""></a>
 <nav class="nav" aria-label="Main">${navItems().map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
-<a class="only-l btn btn-a !min-h-[46px] !px-5 !py-2 !text-base" href="tel:${S.tel}">${ic.phone}${S.telShow}</a>
-<span class="only-s ml-auto -mr-2 flex"><a class="icon-btn" href="tel:${S.tel}" aria-label="Call ${S.telShow}">${ic.phone}</a><button class="icon-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu" aria-label="Open the menu">${ic.menu}</button></span>
+<a class="only-l btn btn-i !min-h-[48px] !px-6 !py-2 !text-base" href="tel:${S.tel}">${ic.phone}${S.telShow}</a>
+<span class="only-s -mr-3 ml-auto flex"><a class="ib" href="tel:${S.tel}" aria-label="Call ${S.telShow}">${ic.phone}</a><button class="ib" type="button" data-menu-open aria-expanded="false" aria-controls="menu" aria-label="Open the menu">${ic.menu}</button></span>
 </div></header>
-<div class="menu" id="menu" data-menu><div class="flex items-center justify-between" style="height:var(--header-h)"><img src="${c.r}images/brand/logo-white.svg" width="158" height="27" alt=""><button class="icon-btn -mr-2" type="button" data-menu-close aria-label="Close the menu">${ic.close}</button></div>
-<nav class="links mt-6" aria-label="Menu"><a href="${c.to('')}"${c.page.slug === '' ? ' aria-current="page"' : ''}>Home</a>${navItems().map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
-<div class="mt-8 flex flex-col gap-3"><a class="btn btn-w" href="tel:${S.tel}">${ic.phone}Call ${S.telShow}</a><a class="btn btn-o" href="${waLink}">${ic.chat}Message on WhatsApp</a></div></div>`;
-const footer = (c) => `<footer class="site-footer on-dark"><div class="wrap relative pb-8 pt-14 md:pt-16">
-<div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-<div class="col-span-2 lg:col-span-1"><img src="${c.r}images/brand/logo-white.svg" width="230" height="39" alt="${esc(S.name)}"><p class="mt-5 max-w-[30ch] text-white/80">Beauty salon and nail bar inside The Tanning Zone, La Motte Street, St Helier, Jersey.</p></div>
-<nav aria-label="Treatments" class="flex flex-col gap-2.5">${navItems().slice(0, 4).map((q) => `<a href="${c.to(q.slug)}">${q.nav}</a>`).join('')}</nav>
-<nav aria-label="Salon" class="flex flex-col gap-2.5">${navItems().slice(4).map((q) => `<a href="${c.to(q.slug)}">${q.nav}</a>`).join('')}<a href="${S.facebook}" target="_blank" rel="noopener">Facebook</a></nav>
-<div class="col-span-2 flex flex-col gap-2.5 lg:col-span-1"><a href="tel:${S.tel}">${S.telShow}</a><a href="${waLink}">WhatsApp 07797 732604</a><a class="break-all" href="mailto:${S.email}">${S.email}</a></div></div>
-<div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 md:pl-0"><p class="text-[13px] text-white/65">&copy; <span data-year>${new Date().getFullYear()}</span> ${esc(S.name)}</p>${credit}</div></div></footer>
-<div class="actionbar" data-actionbar><a class="text-claret" href="tel:${S.tel}">${ic.phone}Call the salon</a><a class="bg-action text-white" href="${waLink}">${ic.chat}Message us</a></div>`;
+<div class="menu" id="menu" data-menu><div class="flex items-center justify-between" style="height:var(--header-h)"><img src="${c.r}images/brand/logo.svg" width="168" height="28" alt=""><button class="ib -mr-3" type="button" data-menu-close aria-label="Close the menu">${ic.close}</button></div>
+<nav class="mt-4" aria-label="Menu"><a href="${c.to('')}"${c.page.slug === '' ? ' aria-current="page"' : ''}>Home</a>${navItems().map((q) => `<a href="${c.to(q.slug)}"${here(c.page, q)}>${q.nav}</a>`).join('')}</nav>
+<div class="mt-7 grid gap-2.5"><a class="btn btn-a" href="${waLink}">${ic.chat}Book on WhatsApp</a><a class="btn btn-w" href="tel:${S.tel}">${ic.phone}${S.telShow}</a></div></div>`;
+const footer = (c) => `<footer class="site-footer bg-ink text-white"><div class="wrap pb-8 pt-14 md:pt-20">
+<div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.6fr_1fr_1fr_1.1fr]">
+<div class="col-span-2 lg:col-span-1"><img src="${c.r}images/brand/logo-white.svg" width="230" height="39" alt="${esc(S.name)}"><p class="mt-5 max-w-[30ch] text-white/75">Beauty salon and nail bar inside The Tanning Zone, 14 La Motte Street, St Helier, Jersey.</p></div>
+<nav aria-label="Treatments" class="flex flex-col items-start gap-2.5">${navItems().slice(0, 4).map((q) => `<a class="hover:underline" href="${c.to(q.slug)}">${q.nav}</a>`).join('')}</nav>
+<nav aria-label="Salon" class="flex flex-col items-start gap-2.5">${navItems().slice(4).map((q) => `<a class="hover:underline" href="${c.to(q.slug)}">${q.nav}</a>`).join('')}<a class="hover:underline" href="${S.facebook}" target="_blank" rel="noopener">Facebook</a></nav>
+<div class="col-span-2 flex flex-col items-start gap-2.5 lg:col-span-1"><a class="hover:underline" href="tel:${S.tel}">${S.telShow}</a><a class="hover:underline" href="${waLink}">WhatsApp 07797 732604</a><a class="break-all hover:underline" href="mailto:${S.email}">${S.email}</a></div></div>
+<div class="mt-14 flex flex-wrap items-center justify-between gap-4 text-[13px]"><p class="text-white/70">&copy; <span data-year>${new Date().getFullYear()}</span> ${esc(S.name)}</p>${credit}</div></div></footer>
+<div class="actionbar" data-actionbar><a class="btn btn-w !px-0" href="tel:${S.tel}" aria-label="Call the salon">${ic.phone}</a><a class="btn btn-a" data-send href="${waLink}">${ic.chat}<span data-barsend>Book on WhatsApp</span></a></div>`;
 
 const jsonld = (p) => {
   const id = S.url + '#business', out = [];
@@ -99,10 +99,10 @@ ${S.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${c.
 ${p.noindex ? '' : `<script type="application/ld+json">${jsonld(p)}</script>`}`; };
 
 // ---- write everything --------------------------------------------------------------------------
-const note = (h, t, links) => (c) => `<section class="hero !min-h-[88svh]">${outline()}<div class="wrap relative py-32"><h1 data-lines>${c.lines(...h)}</h1><p class="lead mt-6 max-w-[46ch] text-white/85">${t}</p><div class="mt-8 flex flex-wrap gap-3">${links(c)}</div></div></section>`;
+const note = (h, t, links) => (c) => `<section class="relative grid min-h-[86svh] items-center overflow-hidden bg-pink"><div class="wrap relative pb-20 pt-32"><h1 data-lines>${c.lines(...h)}</h1><p class="lead mt-6 max-w-[42ch]">${t}</p><div class="mt-8 flex flex-wrap gap-2.5">${links(c)}</div></div>${P.wing(c)}</section>`;
 const extra = [
-  { file: 'thanks.html', slug: 'thanks', noindex: true, title: `Message sent | ${S.name}`, desc: 'Your message has been sent.', body: note(['Thanks, we’ve', 'got your message'], 'We’ll come back to you with a time. If you want to come in today, it’s quicker to ring the salon.', (c) => `<a class="btn btn-w" href="tel:${S.tel}">${ic.phone}Call ${S.telShow}</a><a class="btn btn-o" href="${c.to('')}">Back to the home page</a>`) },
-  { file: '404.html', slug: '404', noindex: true, base: true, title: `Page not found | ${S.name}`, desc: 'That page isn’t here.', body: note(['That page', 'isn’t here'], 'It may have moved. The price list and the map are both a tap away.', (c) => `<a class="btn btn-w" href="${c.to('prices')}">See the prices</a><a class="btn btn-o" href="${c.to('visit')}">Find the salon</a><a class="btn btn-o" href="${c.to('')}">Home page</a>`) },
+  { file: 'thanks.html', slug: 'thanks', noindex: true, title: `Message sent | ${S.name}`, desc: 'Your message has been sent.', body: note(['Thanks, we’ve', 'got your message'], 'We’ll come back to you with a time. If you want to come in today, it’s quicker to ring the salon.', (c) => `<a class="btn btn-a" href="tel:${S.tel}">${ic.phone}Call ${S.telShow}</a><a class="btn btn-w" href="${c.to('')}">Back to the home page</a>`) },
+  { file: '404.html', slug: '404', noindex: true, base: true, title: `Page not found | ${S.name}`, desc: 'That page isn’t here.', body: note(['That page', 'isn’t here'], 'It may have moved. The price list and the map are both a tap away.', (c) => `<a class="btn btn-a" href="${c.to('prices')}">See the prices</a><a class="btn btn-w" href="${c.to('visit')}">Find the salon</a><a class="btn btn-w" href="${c.to('')}">Home page</a>`) },
 ];
 for (const p of pages) p.file = p.slug ? `${p.slug}/index.html` : 'index.html';
 for (const p of [...pages, ...extra]) {

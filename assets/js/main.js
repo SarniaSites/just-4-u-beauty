@@ -20,7 +20,7 @@ if (menu) { menu.inert = true; opener?.addEventListener('click', () => setMenu(!
 /* reveals, once each. Children of [data-stagger] get their delay from their place in the row */
 $$('[data-stagger]').forEach((p) => [...p.children].forEach((c, i) => c.style.setProperty('--i', i % 6)));
 $$('[data-lines]').forEach((h) => $$('.ln', h).forEach((l, i) => l.firstElementChild?.style.setProperty('--i', i)));
-const items = $$('[data-lines],[data-rise],[data-wipe],[data-draw],.wing').filter((el) => !el.closest('[data-rail]'));
+const items = $$('[data-lines],[data-rise],[data-wipe],[data-draw]').filter((el) => !el.closest('[data-rail]'));
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px' });
 items.forEach((el) => io.observe(el));
 // a wipe starts fully clipped, which some browsers count as "not on screen": watch its parent instead
@@ -59,17 +59,24 @@ $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 /* before and after slider */
 $$('.slide').forEach((s) => $('input', s)?.addEventListener('input', (e) => s.style.setProperty('--x', e.target.value + '%')));
 
-/* treatment picker: ticks become a WhatsApp message */
-const pick = $('[data-pick]');
-if (pick) {
-  const out = $('[data-pick-out]'), sum = $('[data-pick-sum]'), send = $('[data-pick-send]'), base = send.href;
+/* booking tool: picks become a WhatsApp message */
+const book = $('[data-book]');
+if (book) {
+  const tabs = $$('[role=tab]', book), panels = $$('[role=tabpanel]', book);
+  const pickTab = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.tabIndex = x === t ? 0 : -1; }); panels.forEach((p) => (p.hidden = p.id !== t.getAttribute('aria-controls'))); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pickTab(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pickTab(n); n.focus(); } }); });
+  if (tabs.length) pickTab(tabs[0]);
+  const list = $('[data-list]', book), tot = $('[data-total]', book), note = $('[data-note]', book), sends = $$('[data-send]'), bar = $('[data-barsend]'), base = $('[data-send]', book).href;
   const upd = () => {
-    const on = $$('input:checked', pick), known = on.filter((i) => +i.dataset.price), total = known.reduce((n, i) => n + +i.dataset.price, 0), ask = on.length - known.length;
-    out.classList.toggle('is-on', on.length > 0); out.inert = !on.length;
-    sum.textContent = on.length ? `${on.length} ${on.length === 1 ? 'treatment' : 'treatments'}${total ? `, £${total}` : ''}${ask ? `${total ? ' plus' : ', with'} ${ask} to price` : ''}` : '';
-    send.href = `${base}?text=${encodeURIComponent(`Hi, I'd like to book: ${on.map((i) => i.value).join(', ')}. When are you free?`)}`;
+    const on = $$('.opt input:checked', book), sum = on.reduce((n, i) => n + (+i.dataset.price || 0), 0), ask = on.filter((i) => i.dataset.price === '0').length, val = (n) => $(`input[name=${n}]:checked`, book)?.value;
+    list.replaceChildren(...on.map((i) => Object.assign(document.createElement('li'), { textContent: i.value })));
+    list.hidden = !on.length; $('[data-totals]', book).hidden = !on.length; $('[data-empty]', book).hidden = on.length > 0;
+    tot.textContent = `£${sum}`; note.textContent = ask ? `plus ${ask} we’ll price for you` : ''; 
+    const msg = on.length ? `Hi, I'd like to book ${on.map((i) => i.value).join(', ')}. ${val('day')}, ${val('time').toLowerCase()} if you can. Thanks` : "Hi, I'd like to book an appointment.";
+    sends.forEach((a) => (a.href = `${base}?text=${encodeURIComponent(msg)}`));
+    if (bar) bar.textContent = on.length ? `Send my list${sum ? `, £${sum}` : ''}` : 'Book on WhatsApp';
   };
-  pick.addEventListener('change', upd); addEventListener('pageshow', upd); upd();
+  book.addEventListener('change', upd); addEventListener('pageshow', upd); upd();
 }
 
 /* photo viewer */
