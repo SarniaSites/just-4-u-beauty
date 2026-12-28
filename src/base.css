@@ -1,0 +1,24 @@
+@font-face { font-family: Unna; src: url('../fonts/unna.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('../fonts/work-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --gutter: clamp(20px, 4.5vw, 56px); --header-h: 64px; }
+  @media (min-width: 768px) { :root { --header-h: 76px; } }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site; padding-inline: var(--gutter); }
+  .credit { display: inline-flex; align-items: center; gap: .5rem; font-size: 13px; opacity: .65; transition: opacity .2s; }
+  .credit:hover { opacity: 1; }
+  .credit svg { width: 20px; height: 16px; }
+}
+

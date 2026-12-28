@@ -1,0 +1,67 @@
+{
+ "manicure": {
+  "id": "1659391542239-9648f307c0b1",
+  "page": "https://unsplash.com/photos/IYa5Dnj9qWE",
+  "alt": "Nail polish being painted on",
+  "stock": true,
+  "licence": "Unsplash",
+  "note": "mirrored"
+ },
+ "massage-oil": {
+  "id": "1515377905703-c4788e51af15",
+  "page": "https://unsplash.com/photos/0MoF-Fe0w0A",
+  "alt": "Massage oil poured into a hand",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "long-hair": {
+  "id": "1522337360788-8b13dee7a37e",
+  "page": "https://unsplash.com/ (photo id 1522337360788-8b13dee7a37e)",
+  "alt": "Long wavy hair from behind",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "lash-extensions": {
+  "id": "1589710751893-f9a6770ad71b",
+  "page": "https://unsplash.com/ (photo id 1589710751893-f9a6770ad71b)",
+  "alt": "Lash extensions being applied",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "facial": {
+  "id": "1570172619644-dfd03ed5d881",
+  "page": "https://unsplash.com/ (photo id 1570172619644-dfd03ed5d881)",
+  "alt": "Face mask brushed on during a facial",
+  "stock": true,
+  "licence": "Unsplash",
+  "note": "mirrored"
+ },
+ "back-massage": {
+  "id": "1544161515-4ab6ce6db874",
+  "page": "https://unsplash.com/ (photo id 1544161515-4ab6ce6db874)",
+  "alt": "Oil poured before a back massage",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "blow-dry": {
+  "id": "1580618672591-eb180b1a973f",
+  "page": "https://unsplash.com/ (photo id 1580618672591-eb180b1a973f)",
+  "alt": "Hair being blow dried with a round brush",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "nail-table": {
+  "id": "1599206676335-193c82b13c9e",
+  "page": "https://unsplash.com/ (photo id 1599206676335-193c82b13c9e)",
+  "alt": "Nails being filed at a marble table",
+  "stock": true,
+  "licence": "Unsplash"
+ },
+ "towel-and-tulips": {
+  "id": "1540555700478-4be289fbecef",
+  "page": "https://unsplash.com/ (photo id 1540555700478-4be289fbecef)",
+  "alt": "Rolled towel, candle and pink tulips",
+  "stock": true,
+  "licence": "Unsplash"
+ }
+}
