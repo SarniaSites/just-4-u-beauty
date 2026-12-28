@@ -8,7 +8,7 @@ let last = scrollY, queued = false;
 const onScroll = () => {
   queued = false; const y = scrollY, open = menu?.classList.contains('is-open');
   header?.classList.toggle('is-solid', y > 40);
-  if (!open) header?.classList.toggle('is-hidden', y > 500 && y > last + 4 ? true : y < last - 4 || y < 500 ? false : header.classList.contains('is-hidden'));
+  if (!open) header?.classList.toggle('is-hidden', false ? true : y < last - 4 || y < 500 ? false : header.classList.contains('is-hidden'));
   bar?.classList.toggle('is-shown', y > 400); last = y;
 };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
@@ -68,13 +68,13 @@ if (book) {
   if (tabs.length) pickTab(tabs[0]);
   const list = $('[data-list]', book), tot = $('[data-total]', book), note = $('[data-note]', book), sends = $$('[data-send]'), bar = $('[data-barsend]'), base = $('[data-send]', book).href;
   const upd = () => {
-    const on = $$('.opt input:checked', book), sum = on.reduce((n, i) => n + (+i.dataset.price || 0), 0), ask = on.filter((i) => i.dataset.price === '0').length, val = (n) => $(`input[name=${n}]:checked`, book)?.value;
+    const on = $$('.opt input:checked', book), sum = on.reduce((n, i) => n + (+i.dataset.price || 0), 0), ask = on.filter((i) => i.dataset.price === '0').length;
     list.replaceChildren(...on.map((i) => Object.assign(document.createElement('li'), { textContent: i.value })));
     list.hidden = !on.length; $('[data-totals]', book).hidden = !on.length; $('[data-empty]', book).hidden = on.length > 0;
     tot.textContent = `£${sum}`; note.textContent = ask ? `plus ${ask} we’ll price for you` : ''; 
-    const msg = on.length ? `Hi, I'd like to book ${on.map((i) => i.value).join(', ')}. ${val('day')}, ${val('time').toLowerCase()} if you can. Thanks` : "Hi, I'd like to book an appointment.";
+    const msg = on.length ? `Hi, I'd like to book ${on.map((i) => i.value).join(', ')}. When are you free?` : "Hi, I'd like to book an appointment.";
     sends.forEach((a) => (a.href = `${base}?text=${encodeURIComponent(msg)}`));
-    if (bar) bar.textContent = on.length ? `Send my list${sum ? `, £${sum}` : ''}` : 'Book on WhatsApp';
+    if (bar) bar.textContent = on.length ? `Send my list${sum ? `, £${sum}` : ''}` : 'WhatsApp us';
   };
   book.addEventListener('change', upd); addEventListener('pageshow', upd); upd();
 }

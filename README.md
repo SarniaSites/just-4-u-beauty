@@ -8,16 +8,16 @@ Pages: Home, Nails, Lashes and brows, Skin and body, Hair, Prices (tap treatment
 
 | Name | Hex | Sampled from | Used for |
 |---|---|---|---|
-| action | #d7263d | Red petals in the logo (#ef3e44), deepened so white text reads | Book, send, selected |
-| pink | #ffc9d5 | Pink petal in the logo (#e95582), lightened | Page tops, booking list, closing block |
-| blush | #fff0f3 | The same pink, lighter still | Quiet cards and bands |
-| ink | #2a0d17 | Dark overlap in the wing (#470407), nearly black | Text, footer, dark cards |
+| action | #c4284d | Between the red (#ef3e44) and pink (#e95582) petals in the logo, deepened | Buttons, links, the booking band |
+| ink | #231f20 | The script lettering in the logo | Text and footer |
+| soft | #655d5f | Ink, softened | Second line text |
+| mist | #f8f5f5 | Near white | Every other section |
 
-Fonts: Funnel Display for headings and Funnel Sans for text. Both self-hosted, licences in `assets/fonts/`.
+Font: Instrument Sans throughout, self-hosted, licence in `assets/fonts/`.
 
-The logo's wing is used large and cropped at the end of every page, on the thanks and 404 pages, and as the icon. The logo was redrawn as an SVG from the profile picture and banner: same letters, layout and colours.
+The logo was redrawn as an SVG from the profile picture and banner: same letters, layout and colours. Its wing is the icon and sits on the thanks and 404 pages.
 
-Booking tool (Home and Prices): people tap treatments, choose a day and time, and it writes the WhatsApp message with their list.
+Prices page: people tick treatments and it writes the WhatsApp message with their list and total.
 
 ## Editing
 
@@ -34,12 +34,12 @@ All from Unsplash (listed in `images/stock/credits.json`). None is presented as 
 
 | File | Where |
 |---|---|
-| lash-extensions | Lashes and brows, main photo |
-| skin-oil | Home tile, Skin and body |
-| back-massage | Skin and body, main photo |
-| towel-and-salts | Skin and body, Prices |
-| long-hair | Home tile, Hair |
-| curling-hair | Hair |
+| pink-manicure | Home, main photo |
+| nail-table | Home card, Nails |
+| brow-treatment | Home card, Lashes and brows |
+| facial | Home card, Skin and body |
+| blow-dry | Home card, Hair |
+| back-massage | Skin and body |
 
 Everything in `images/work/` is from the salon's own Facebook page.
 
